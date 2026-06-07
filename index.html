@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitura Literal - Sermão da Sexagésima</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+max-width:1000px;
+margin:auto;
+padding:20px;
+background:#f4f6f8;
+}
+
+h1,h2{
+color:#1d3557;
+}
+
+.trecho{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+.questao{
+background:white;
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+textarea{
+width:100%;
+min-height:80px;
+margin-top:8px;
+padding:8px;
+}
+
+button{
+background:#1d3557;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:5px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.resultado{
+display:none;
+margin-top:10px;
+padding:10px;
+border-radius:5px;
+}
+
+.correta{
+background:#d8f3dc;
+border-left:5px solid green;
+color:#1b4332;
+}
+
+.errada{
+background:#ffd6d6;
+border-left:5px solid red;
+color:#7f0000;
+}
+
+#barra{
+height:25px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+#progresso{
+height:100%;
+width:0%;
+background:green;
+color:white;
+text-align:center;
+line-height:25px;
+}
+
+#notaFinal{
+font-size:20px;
+font-weight:bold;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Leitura Literal – Sermão da Sexagésima</h1>
+
+<div id="barra">
+<div id="progresso">0%</div>
+</div>
+
+<div id="notaFinal"></div>
+
+<h2>Trecho 1</h2>
+
+<div class="trecho">
+"A palavra de Deus é como a semente. Se a terra é boa,
+frutifica; se é má, perde-se. A mesma semente se lança
+em terras diferentes e dá frutos diferentes, ou não dá nenhum."
+</div>
+
+<div id="questoes"></div>
+
+<h2>Trecho 2</h2>
+
+<div class="trecho">
+"Começou ele a semear (diz Cristo), mas com pouca ventura.
+Uma parte do trigo caiu entre espinhos, e afogaram-no os espinhos.
+Outra parte caiu sobre pedras, e secou-se nas pedras por falta de humidade.
+Outra parte caiu no caminho, e pisaram-no os homens e comeram-no as aves.
+
+Ora vede como todas as criaturas do Mundo se armaram contra esta sementeira.
+Todas as criaturas quantas há no Mundo se reduzem a quatro géneros:
+criaturas racionais, como os homens;
+criaturas sensitivas, como os animais;
+criaturas vegetativas, como as plantas;
+criaturas insensíveis, como as pedras.
+
+A natureza insensível o perseguiu nas pedras,
+a vegetativa nos espinhos,
+a sensitiva nas aves,
+a racional nos homens."
+</div>
+
+<div id="questoes2"></div>
+
+<button onclick="corrigirTudo()">Corrigir Tudo</button>
+
+<script>
+
+const perguntas = [
+
+["O que é comparado à semente?",["palavra de deus"]],
+["Quais são os dois tipos de terra mencionados?",["terra boa","terra má"]],
+["O que acontece quando a terra é boa?",["frutifica"]],
+["O que acontece quando a terra é má?",["perde"]],
+["A mesma semente é lançada em quantos tipos de terra?",["terras diferentes"]],
+["Quais resultados são apresentados para a semente?",["frutos diferentes"]],
+
+["Em quais três lugares o trigo caiu?",["espinhos","pedras","caminho"]],
+["O que aconteceu ao trigo que caiu entre os espinhos?",["afogado"]],
+["O que aconteceu ao trigo que caiu sobre as pedras?",["secou"]],
+["O que aconteceu ao trigo que caiu no caminho?",["pisado","aves"]],
+["Quantos tipos de criaturas são apresentados no texto?",["quatro"]],
+["Quais são esses quatro tipos de criaturas?",["racionais","sensitivas","vegetativas","insensíveis"]],
+["Que exemplo é dado para cada tipo?",["homens","animais","plantas","pedras"]],
+["Que elemento está associado às pedras?",["insensível"]],
+["Copie a frase que indica que diferentes elementos se opuseram à sementeira.",["criaturas","armaram","sementeira"]],
+["Descreva o que ocorreu com o trigo nos espinhos, nas pedras e no caminho.",["afogado","secou","pisado"]]
+
+];
+
+const gabaritos = [
+
+"A palavra de Deus.",
+"Terra boa e terra má.",
+"A semente frutifica.",
+"A semente perde-se.",
+"Em terras diferentes.",
+"Dá frutos diferentes ou nenhum fruto.",
+
+"Espinhos, pedras e caminho.",
+"Foi afogado pelos espinhos.",
+"Secou-se por falta de umidade.",
+"Foi pisado pelos homens e comido pelas aves.",
+"Quatro tipos.",
+"Racionais, sensitivas, vegetativas e insensíveis.",
+"Homens, animais, plantas e pedras.",
+"Natureza insensível.",
+'Ora vede como todas as criaturas do Mundo se armaram contra esta sementeira.',
+"Espinhos: afogado. Pedras: secou-se. Caminho: foi pisado e comido pelas aves."
+
+];
+
+for(let i=0;i<6;i++){
+
+document.getElementById("questoes").innerHTML += `
+<div class="questao">
+<p><strong>${i+1}. ${perguntas[i][0]}</strong></p>
+<textarea id="q${i}"></textarea>
+<div id="r${i}" class="resultado"></div>
+</div>
+`;
+
+}
+
+for(let i=6;i<16;i++){
+
+document.getElementById("questoes2").innerHTML += `
+<div class="questao">
+<p><strong>${i+1}. ${perguntas[i][0]}</strong></p>
+<textarea id="q${i}"></textarea>
+<div id="r${i}" class="resultado"></div>
+</div>
+`;
+
+}
+
+function corrigirTudo(){
+
+let acertos=0;
+
+for(let i=0;i<perguntas.length;i++){
+
+let resposta=document.getElementById("q"+i).value.toLowerCase();
+
+let correta=perguntas[i][1].every(
+palavra=>resposta.includes(palavra)
+);
+
+let caixa=document.getElementById("r"+i);
+
+caixa.style.display="block";
+
+if(correta){
+
+acertos++;
+
+caixa.className="resultado correta";
+
+caixa.innerHTML=
+"✅ Correto!<br><strong>Resposta:</strong> "
++ gabaritos[i];
+
+}else{
+
+caixa.className="resultado errada";
+
+caixa.innerHTML=
+"❌ Incorreto.<br><strong>Resposta correta:</strong> "
++ gabaritos[i];
+
+}
+
+}
+
+let percentual=Math.round((acertos/16)*100);
+
+let nota=((acertos/16)*10).toFixed(1);
+
+document.getElementById("progresso").style.width=percentual+"%";
+document.getElementById("progresso").innerHTML=percentual+"%";
+
+document.getElementById("notaFinal").innerHTML=
+"Acertos: "+acertos+"/16 | Nota: "+nota;
+
+}
+
+</script>
+
+</body>
+</html>
